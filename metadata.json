@@ -1,0 +1,6 @@
+{
+  "name": "MTH028 Quiz",
+  "description": "Sequential MTH028 Linear Algebra conceptual practice app with True/False and multiple-choice drills, Chinese explanations, wrong-question review, and progress sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,82 @@
+<resources>
+    <string name="app_name">MTH028 Quiz</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title">MTH028 线性代数刷题</string>
+    <string name="auth_subtitle">百词斩风格沉浸式刷题 · 英文原题 + 中文逐题精讲</string>
+    <string name="auth_feature_seq">严格按章节顺序推进，自动保存刷题断点</string>
+    <string name="auth_feature_banks">内置错题库与疑问本，薄弱概念一键复盘</string>
+    <string name="auth_feature_sync">云端实时同步学习记录，换机不丢进度</string>
+    <string name="auth_sign_in_google">使用 Google 账号登录</string>
+    <string name="auth_sign_in_hint">登录即可开启 MTH028 顺序题库与云端存档</string>
+
+    <!-- Home Dashboard -->
+    <string name="home_greeting">MTH028 核心题库</string>
+    <string name="home_deck_subtitle">Linear Algebra · 线性代数概念精练</string>
+    <string name="home_plan_title">刷题进度总览</string>
+    <string name="home_stat_answered">已刷题</string>
+    <string name="home_stat_accuracy">正确率</string>
+    <string name="home_stat_wrong">待复盘错题</string>
+    <string name="home_btn_continue">继续刷题</string>
+    <string name="home_btn_start">开始刷题</string>
+    <string name="home_btn_review_wrong">错题复习</string>
+    <string name="home_tile_chapters">顺序章节</string>
+    <string name="home_tile_wrong">错题库</string>
+    <string name="home_tile_doubt">疑问本</string>
+    <string name="home_tile_all">全题浏览</string>
+    <string name="home_chapters_header">课程章节（非随机顺序）</string>
+    <string name="home_reset_progress">回到第 1 题</string>
+    <string name="home_sign_out">退出</string>
+    <string name="home_loading">正在加载你的云端进度…</string>
+    <string name="home_retry">重试</string>
+
+    <!-- Practice Screen -->
+    <string name="practice_mode_seq">顺序刷题</string>
+    <string name="practice_mode_wrong">错题复盘</string>
+    <string name="practice_mode_doubt">疑问精讲</string>
+    <string name="practice_flag">标为疑问</string>
+    <string name="practice_flagged">已标疑问</string>
+    <string name="practice_prev">上一题</string>
+    <string name="practice_next">下一题</string>
+    <string name="practice_finish">返回主页</string>
+    <string name="practice_correct_banner">回答正确</string>
+    <string name="practice_wrong_banner">回答有误 · 已自动加入错题库</string>
+    <string name="practice_concept_label">考点定位</string>
+    <string name="practice_explanation_label">题目解析</string>
+    <string name="practice_pitfall_label">易错提醒</string>
+    <string name="practice_mark_mastered">标记已掌握（移出错题库）</string>
+    <string name="practice_in_wrong_bank">错题库</string>
+
+    <!-- Bank Screens -->
+    <string name="bank_wrong_title">错题库</string>
+    <string name="bank_doubt_title">疑问本</string>
+    <string name="bank_all_title">全题浏览</string>
+    <string name="bank_start_review">按顺序开始复盘</string>
+    <string name="bank_empty_wrong">太棒了！当前错题库为空，继续保持。</string>
+    <string name="bank_empty_doubt">暂无标记疑问的题目，刷题时可随时点击右上角旗帜标记。</string>
+    <string name="bank_remove_wrong">移出错题</string>
+    <string name="bank_unflag">取消疑问</string>
+    <string name="bank_filter_all">全部章节</string>
+
+    <!-- Auth & Offline Entry -->
+    <string name="auth_offline_enter">离线模式直接刷题（本地存档）</string>
+    <string name="auth_offline_hint">支持无网络离线刷题，并可一键将全部 375 题下载到本地</string>
+
+    <!-- Offline Download & Sync Status -->
+    <string name="offline_card_title">离线题库包（Sample 判断题扩展版）</string>
+    <string name="offline_btn_download">一键下载题库到本地</string>
+    <string name="offline_btn_update">已下载 · 重新校验本地包</string>
+    <string name="offline_btn_downloading">正在打包写入本地…</string>
+    <string name="offline_status_not_downloaded">尚未下载本地离线包 · 点击即可保存全套 375 题至设备</string>
+    <string name="offline_mode_badge">离线本地模式</string>
+    <string name="cloud_mode_badge">云端已同步</string>
+    <string name="home_switch_to_login">去登录云端</string>
+    <string name="bank_filter_sample_tf">新增判断题 (225)</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_back">返回</string>
+    <string name="cd_flag">切换疑问标记</string>
+    <string name="cd_sign_out">退出登录</string>
+    <string name="cd_book_cover">MTH028 题库封面</string>
+    <string name="cd_download_bank">一键下载题库到本地</string>
+</resources>

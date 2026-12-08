@@ -1,0 +1,128 @@
+{
+  "entities": {
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "Tracks the student's non-random sequential position and overall MTH028 study summary.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the signed-in student."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Optional display name of the student."
+        },
+        "currentQuestionIndex": {
+          "type": "integer",
+          "description": "Zero-based sequential index where the student will resume next."
+        },
+        "answeredCount": {
+          "type": "integer",
+          "description": "Number of distinct questions answered by the student."
+        },
+        "correctCount": {
+          "type": "integer",
+          "description": "Number of distinct questions currently marked correct."
+        },
+        "totalAttempts": {
+          "type": "integer",
+          "description": "Cumulative answer submissions."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when user progress was initialized (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest progress update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "currentQuestionIndex",
+        "answeredCount",
+        "correctCount",
+        "totalAttempts",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuestionRecord": {
+      "title": "QuestionRecord",
+      "description": "Per-question student answer state, wrong-question bank membership, and doubtful flag.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "questionId": {
+          "type": "string",
+          "description": "Stable sequential ID of the MTH028 question."
+        },
+        "selectedIndex": {
+          "type": "integer",
+          "description": "Selected choice index (0..3) or -1 if flagged without answering."
+        },
+        "correct": {
+          "type": "boolean",
+          "description": "Whether the student's latest answer for this question is correct."
+        },
+        "inWrongBank": {
+          "type": "boolean",
+          "description": "Whether this question appears in the student's wrong-question review bank."
+        },
+        "wrongCount": {
+          "type": "integer",
+          "description": "Total times the student answered this question incorrectly."
+        },
+        "flagged": {
+          "type": "boolean",
+          "description": "Whether the student flagged this question as doubtful."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional short personal doubt note for this question."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when this record was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when this record was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "questionId",
+        "selectedIndex",
+        "correct",
+        "inWrongBank",
+        "wrongCount",
+        "flagged",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProgress"
+      },
+      "description": "Stores per-user sequential progress checkpoint and aggregate practice metrics."
+    },
+    "/users/{userId}/records/{questionId}": {
+      "schema": {
+        "$ref": "#/entities/QuestionRecord"
+      },
+      "description": "Stores per-question answer history, wrong-question bank state, and doubtful flag for a user."
+    }
+  }
+}
