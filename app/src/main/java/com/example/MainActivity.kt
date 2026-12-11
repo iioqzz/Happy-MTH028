@@ -23,6 +23,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.data.firebase.StudyRepository
 import com.example.data.firebase.authStateFlow
+import com.example.data.firebase.isFirebaseConfigured
 import com.example.data.firebase.signOut
 import com.example.data.local.LocalOfflineBankStore
 import com.example.data.local.LocalStudyProgressStore
@@ -35,8 +36,10 @@ import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.PracticeScreen
 import com.example.ui.theme.Mth028Theme
 import com.google.firebase.Firebase
+import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.auth
 import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.flow.flowOf
 
 private const val ROUTE_HOME = "home"
 private const val ROUTE_PRACTICE = "practice"
@@ -59,12 +62,20 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun AppNavigation() {
     val context = LocalContext.current
-    val auth = Firebase.auth
-    val currentUser by auth.authStateFlow().collectAsStateWithLifecycle(initialValue = auth.currentUser)
-    val user = currentUser
+    val firebaseReady = remember(context) { isFirebaseConfigured(context) }
+    val authFlow = remember(firebaseReady) {
+        if (firebaseReady) Firebase.auth.authStateFlow() else flowOf<FirebaseUser?>(null)
+    }
+    val initialUser = remember(firebaseReady) {
+        if (firebaseReady) Firebase.auth.currentUser else null
+    }
+    val currentUser by authFlow.collectAsStateWithLifecycle(initialValue = initialUser)
+    val user = if (firebaseReady) currentUser else null
 
     var isOfflineEntry by remember {
-        mutableStateOf(LocalStudyProgressStore.isOfflineEntryPreferred(context))
+        mutableStateOf(
+            LocalStudyProgressStore.isOfflineEntryPreferred(context) || !firebaseReady
+        )
     }
 
     if (user != null) {
